@@ -7,3 +7,5 @@ data:
   USER_SERVICE_URL: "http://user-service-app:8080"
   ORDER_SERVICE_URL: "http://order-service-app:8082"
   PAYMENT_SERVICE_URL: "http://payment-service-app:8084"
+  API_GATEWAY_PORT: "8083"
+  SERVER_PORT: "8083"
