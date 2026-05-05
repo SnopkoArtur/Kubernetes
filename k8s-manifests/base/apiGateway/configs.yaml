@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config
+data:
+  AUTH_SERVICE_URL: "http://auth-service-app:8081"
+  USER_SERVICE_URL: "http://user-service-app:8080"
+  ORDER_SERVICE_URL: "http://order-service-app:8082"
+  PAYMENT_SERVICE_URL: "http://payment-service-app:8084"

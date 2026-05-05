@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service
+spec:
+  selector:
+    matchLabels:
+      app: payment-service
+  template:
+    metadata:
+      labels:
+        app: payment-service
+    spec:
+      containers:
+        - name: payment-service
+          image: payment-service:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8084
+          env:
+            - name: MONGO_URI
+              valueFrom: { secretKeyRef: { name: payment-service-secrets, key: mongo-uri } }
+            - name: KAFKA_URL
+              value: "kafka-service:9092"
+            - name: EXTERNAL_API_URL
+              valueFrom: { configMapKeyRef: { name: payment-service-config, key: MOCK_URL } }
+            - name: JWT_KEY
+              valueFrom: { secretKeyRef: { name: payment-service-secrets, key: jwt-key } }
+            - name: SERVER_PORT
+              valueFrom: { configMapKeyRef: { name: payment-service-config, key: SERVER_PORT } }
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8084
+            initialDelaySeconds: 240
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8084
+            initialDelaySeconds: 300
+            periodSeconds: 20

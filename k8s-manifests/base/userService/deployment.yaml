@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+spec:
+  selector:
+    matchLabels:
+      app: user-service
+  template:
+    metadata:
+      labels:
+        app: user-service
+    spec:
+      containers:
+        - name: user-service
+          image: user-service:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_URL
+              value: "jdbc:postgresql://user-db-service:5432/userdb"
+            - name: DB_USERNAME
+              valueFrom: { configMapKeyRef: { name: user-service-config, key: DB_USERNAME } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: user-service-secrets, key: db-password } }
+            - name: REDIS_HOST
+              valueFrom: { configMapKeyRef: { name: user-service-config, key: REDIS_HOST } }
+            - name: REDIS_PORT
+              valueFrom: { configMapKeyRef: { name: user-service-config, key: REDIS_PORT } }
+            - name: JWT_KEY
+              valueFrom: { secretKeyRef: { name: user-service-secrets, key: jwt-key } }
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 180
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 240
+            periodSeconds: 10

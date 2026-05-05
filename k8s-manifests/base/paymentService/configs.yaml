@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payment-service-config
+data:
+  MONGO_DB_NAME: "payments_db"
+  MOCK_URL: "http://mock-service:8111/api/v1"
+  SERVER_PORT: "8084"

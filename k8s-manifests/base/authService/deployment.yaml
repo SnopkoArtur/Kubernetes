@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-service
+spec:
+  selector:
+    matchLabels:
+      app: auth-service
+  template:
+    metadata:
+      labels:
+        app: auth-service
+    spec:
+      containers:
+        - name: auth-service
+          image: auth-service:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+          env:
+            - name: DB_URL
+              value: "jdbc:postgresql://auth-db-service:5432/authdb"
+            - name: DB_USERNAME
+              valueFrom: { configMapKeyRef: { name: auth-service-config, key: DB_USERNAME } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: auth-service-secrets, key: db-password } }
+            - name: JWT_KEY
+              valueFrom: { secretKeyRef: { name: auth-service-secrets, key: jwt-key } }
+            - name: SERVER_PORT
+              valueFrom: { configMapKeyRef: { name: auth-service-config, key: SERVER_PORT } }
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8081
+            initialDelaySeconds: 180
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            initialDelaySeconds: 240
+            periodSeconds: 10
