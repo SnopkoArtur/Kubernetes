@@ -14,7 +14,14 @@ spec:
       containers:
         - name: order-service
           image: order-service:latest
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "768Mi"
+              cpu: "800m"
           ports:
             - containerPort: 8082
           env:
@@ -23,7 +30,7 @@ spec:
             - name: DB_USERNAME
               valueFrom: { configMapKeyRef: { name: order-service-config, key: DB_USERNAME } }
             - name: DB_PASSWORD
-              valueFrom: { secretKeyRef: { name: order-service-secrets, key: db-password } }
+              valueFrom: { secretKeyRef: { name: order-service-secrets, key: db-order-password } }
             - name: USER_SERVICE_URL
               valueFrom: { configMapKeyRef: { name: order-service-config, key: USER_SERVICE_URL } }
             - name: KAFKA_URL

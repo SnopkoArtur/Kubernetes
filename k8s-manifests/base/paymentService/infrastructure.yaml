@@ -14,6 +14,13 @@ spec:
       containers:
         - name: mongo
           image: mongo:6.0
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
           ports:
             - containerPort: 27017
           env:
@@ -22,7 +29,7 @@ spec:
             - name: MONGO_INITDB_ROOT_USERNAME
               value: "root"
             - name: MONGO_INITDB_ROOT_PASSWORD
-              valueFrom: { secretKeyRef: { name: payment-service-secrets, key: db-password } }
+              valueFrom: { secretKeyRef: { name: payment-service-secrets, key: db-payment-password } }
 ---
 apiVersion: v1
 kind: Service

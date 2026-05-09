@@ -4,7 +4,7 @@ metadata:
   name: api-gateway-app
 spec:
   selector:
-    app: api-gateway-service
+    app: api-gateway
   ports:
     - port: 8083
       targetPort: 8083

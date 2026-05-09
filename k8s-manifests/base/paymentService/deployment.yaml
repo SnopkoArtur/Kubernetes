@@ -14,7 +14,14 @@ spec:
       containers:
         - name: payment-service
           image: payment-service:latest
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "768Mi"
+              cpu: "800m"
           ports:
             - containerPort: 8084
           env:
@@ -23,7 +30,7 @@ spec:
             - name: KAFKA_URL
               value: "kafka-service:9092"
             - name: EXTERNAL_API_URL
-              valueFrom: { configMapKeyRef: { name: payment-service-config, key: MOCK_URL } }
+              valueFrom: { configMapKeyRef: { name: payment-service-config, key: EXTERNAL_API } }
             - name: JWT_KEY
               valueFrom: { secretKeyRef: { name: payment-service-secrets, key: jwt-key } }
             - name: SERVER_PORT

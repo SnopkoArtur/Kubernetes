@@ -13,3 +13,20 @@ patches:
   - path: patches/order-replicas.yaml
   - path: patches/payment-replicas.yaml
   - path: patches/apigateway-replicas.yaml
+
+secretGenerator:
+  - name: user-service-secrets
+    envs:
+      - .env
+  - name: auth-service-secrets
+    envs:
+      - .env
+  - name: order-service-secrets
+    envs:
+      - .env
+  - name: payment-service-secrets
+    envs:
+      - .env
+  - name: api-gateway-secrets
+    envs:
+      - .env

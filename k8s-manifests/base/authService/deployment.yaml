@@ -14,7 +14,14 @@ spec:
       containers:
         - name: auth-service
           image: auth-service:latest
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "768Mi"
+              cpu: "800m"
           ports:
             - containerPort: 8081
           env:
@@ -23,7 +30,7 @@ spec:
             - name: DB_USERNAME
               valueFrom: { configMapKeyRef: { name: auth-service-config, key: DB_USERNAME } }
             - name: DB_PASSWORD
-              valueFrom: { secretKeyRef: { name: auth-service-secrets, key: db-password } }
+              valueFrom: { secretKeyRef: { name: auth-service-secrets, key: db-auth-password } }
             - name: JWT_KEY
               valueFrom: { secretKeyRef: { name: auth-service-secrets, key: jwt-key } }
             - name: SERVER_PORT

@@ -14,7 +14,14 @@ spec:
       containers:
         - name: user-service
           image: user-service:latest
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "768Mi"
+              cpu: "800m"
           ports:
             - containerPort: 8080
           env:
@@ -23,7 +30,7 @@ spec:
             - name: DB_USERNAME
               valueFrom: { configMapKeyRef: { name: user-service-config, key: DB_USERNAME } }
             - name: DB_PASSWORD
-              valueFrom: { secretKeyRef: { name: user-service-secrets, key: db-password } }
+              valueFrom: { secretKeyRef: { name: user-service-secrets, key: db-user-password } }
             - name: REDIS_HOST
               valueFrom: { configMapKeyRef: { name: user-service-config, key: REDIS_HOST } }
             - name: REDIS_PORT

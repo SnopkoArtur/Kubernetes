@@ -14,13 +14,20 @@ spec:
       containers:
         - name: postgres
           image: postgres:15-alpine
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
           env:
             - name: POSTGRES_DB
               valueFrom: { configMapKeyRef: { name: user-service-config, key: DB_NAME } }
             - name: POSTGRES_USER
               valueFrom: { configMapKeyRef: { name: user-service-config, key: DB_USERNAME } }
             - name: POSTGRES_PASSWORD
-              valueFrom: { secretKeyRef: { name: user-service-secrets, key: db-password } }
+              valueFrom: { secretKeyRef: { name: user-service-secrets, key: db-user-password } }
 ---
 apiVersion: v1
 kind: Service
@@ -48,6 +55,13 @@ spec:
       containers:
         - name: redis
           image: redis:7-alpine
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
 ---
 apiVersion: v1
 kind: Service

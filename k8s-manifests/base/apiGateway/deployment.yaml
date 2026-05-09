@@ -14,7 +14,14 @@ spec:
       containers:
         - name: api-gateway
           image: api-gateway:latest
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "768Mi"
+              cpu: "800m"
           ports:
             - containerPort: 8083
           env:
