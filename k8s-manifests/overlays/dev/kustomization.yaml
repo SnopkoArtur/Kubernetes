@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base/userService
+  - ../../base/authService
+  - ../../base/orderService
+  - ../../base/paymentService
+  - ../../base/apiGateway
+patches:
+  - path: patches/user-replicas.yaml
+  - path: patches/auth-replicas.yaml
+  - path: patches/order-replicas.yaml
+  - path: patches/payment-replicas.yaml
+  - path: patches/apigateway-replicas.yaml
+
+secretGenerator:
+  - name: user-service-secrets
+    envs:
+      - .env
+  - name: auth-service-secrets
+    envs:
+      - .env
+  - name: order-service-secrets
+    envs:
+      - .env
+  - name: payment-service-secrets
+    envs:
+      - .env
+  - name: api-gateway-secrets
+    envs:
+      - .env

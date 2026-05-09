@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+spec:
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: api-gateway:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "768Mi"
+              cpu: "800m"
+          ports:
+            - containerPort: 8083
+          env:
+            - name: SERVER_PORT
+              valueFrom: { configMapKeyRef: { name: api-gateway-config, key: SERVER_PORT } }
+            - name: AUTH_SERVICE_URL
+              valueFrom: { configMapKeyRef: { name: api-gateway-config, key: AUTH_SERVICE_URL } }
+            - name: USER_SERVICE_URL
+              valueFrom: { configMapKeyRef: { name: api-gateway-config, key: USER_SERVICE_URL } }
+            - name: ORDER_SERVICE_URL
+              valueFrom: { configMapKeyRef: { name: api-gateway-config, key: ORDER_SERVICE_URL } }
+            - name: PAYMENT_SERVICE_URL
+              valueFrom: { configMapKeyRef: { name: api-gateway-config, key: PAYMENT_SERVICE_URL } }
+            - name: JWT_KEY
+              valueFrom: { secretKeyRef: { name: api-gateway-secrets, key: jwt-key } }
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8083
+            initialDelaySeconds: 300
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8083
+            initialDelaySeconds: 360
+            periodSeconds: 10

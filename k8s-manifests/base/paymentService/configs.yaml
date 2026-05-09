@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payment-service-config
+data:
+  MONGO_DB_NAME: "payments_db"
+  EXTERNAL_API: "http://external-api/api/v1"
+  SERVER_PORT: "8084"
